@@ -1,0 +1,111 @@
+/* G検定 スマホ演習 ― デザイン
+   テーマ：「ニューラルネットワーク」
+   色：夜の紫紺（deep）、ニューロンのすみれ（violet）、活性化したノードのシアン（cyan）
+   書体：本文は端末の日本語ゴシック、数字とラベルは Space Grotesk（同梱・OFL） */
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(../fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(../fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+:root{
+  --bg:#f3f2fb;--card:#ffffff;--ink:#16142e;--sub:#65627f;--line:#e2dff3;
+  --deep:#141236;--violet:#5b4bd6;--violet2:#7b6cf0;--cyan:#13b3d1;--cyan-soft:#dcf5fa;
+  --accent:#5446cf;--accent-soft:#ebe8fd;--ok:#0e9a84;--ok-soft:#dcf5ef;--ng:#d7426b;--ng-soft:#fde6ec;
+  --grad:linear-gradient(110deg,#5b4bd6,#4c62e0 55%,#13b3d1);
+  --geo:"Space Grotesk","Hiragino Sans","Noto Sans JP",sans-serif;
+  --shadow:0 1px 2px rgba(30,20,90,.05),0 14px 30px -20px rgba(60,40,200,.45);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0a0a1a;--card:#13122b;--ink:#ecebff;--sub:#a2a0c4;--line:#27254a;
+  --deep:#08081a;--violet:#8b7bff;--violet2:#a99dff;--cyan:#36d6f0;--cyan-soft:#102c3a;
+  --accent:#a99dff;--accent-soft:#221f47;--ok:#3fe0c0;--ok-soft:#0f2f2c;--ng:#ff7a9c;--ng-soft:#3a1828;
+  --grad:linear-gradient(110deg,#7b6cf0,#5b78f0 55%,#2cc6e4);
+  --shadow:0 0 0 1px rgba(169,157,255,.08),0 14px 30px -18px rgba(0,0,0,.9);}}
+
+/* 点の格子（テンソルの目） */
+body{background-color:var(--bg);background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--violet) 22%,transparent) 1px,transparent 0);background-size:16px 16px;background-attachment:fixed}
+@media (prefers-color-scheme:dark){body{background-image:radial-gradient(circle at 1px 1px,rgba(169,157,255,.12) 1px,transparent 0),radial-gradient(80% 50% at 100% 0%,rgba(91,75,214,.25),transparent 70%)}}
+button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+
+/* ---- 見出し：ホームではネットワーク図、ほかの画面では細い帯 ---- */
+.wrap>h1{position:relative;display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:14px;font-size:15.5px;color:#fff;
+  background:linear-gradient(120deg,#221d5c,var(--deep));box-shadow:inset 0 0 0 1px rgba(169,157,255,.25),var(--shadow)}
+.wrap>h1::before{content:"";flex:none;width:26px;height:26px;border-radius:8px;background:#1b1840 url(../img/mark.svg) center/20px no-repeat;box-shadow:inset 0 0 0 1px rgba(169,157,255,.4)}
+.wrap:has(#home:not(.hide))>h1{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;gap:0;min-height:190px;padding:18px 20px;border-radius:22px;font-size:26px;line-height:1.25;letter-spacing:.02em;
+  background:url(../img/hero.svg) right center/cover no-repeat,radial-gradient(70% 90% at 85% 40%,rgba(91,75,214,.55),transparent 70%),radial-gradient(60% 80% at 0% 100%,rgba(19,179,209,.25),transparent 70%),linear-gradient(160deg,#1c1850,var(--deep))}
+.wrap:has(#home:not(.hide))>h1::before{content:"DEEP LEARNING\A FOR GENERAL";white-space:pre;position:absolute;left:20px;top:18px;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;
+  font:700 10.5px/1.5 var(--geo);letter-spacing:.24em;color:transparent;background:linear-gradient(90deg,#a99dff,#36d6f0);-webkit-background-clip:text;background-clip:text}
+.wrap:has(#home:not(.hide))>h1::after{content:"入力 → 隠れ層 → 合格。";display:block;margin-top:6px;font:500 12px/1.4 var(--geo);letter-spacing:.08em;color:rgba(207,200,255,.72)}
+
+/* ---- タブ：暗いレールに光るピル ---- */
+.tabs{gap:4px;padding:4px;border-radius:16px;background:var(--deep);box-shadow:var(--shadow)}
+.tab{border:none;border-radius:12px;background:none;color:rgba(207,200,255,.7);padding:9px 0;font-size:13.5px;transition:background .2s,color .2s}
+.tab.on{background:var(--grad);color:#fff;box-shadow:0 0 18px -4px rgba(54,214,240,.7)}
+
+/* ---- カード：グラデーションの縁取り ---- */
+.card,.fbox,.rev,.trow{border:1px solid transparent;
+  background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--violet) 35%,var(--line)),var(--line) 40%,color-mix(in srgb,var(--cyan) 30%,var(--line))) border-box;box-shadow:var(--shadow)}
+.card{border-radius:20px;padding:16px}
+.card>p.small:first-child,#home>p.small{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 11.5px/1.4 var(--geo);letter-spacing:.16em;color:var(--accent)}
+.card>p.small:first-child::before,#home>p.small::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--grad)}
+#home>p.small{margin:20px 4px 10px}
+
+.big-num,.score,.mtime,.pct,#cres,#cexp,.pal button,.fbtn b,.chip b,.big.cnt b,.badge,.meta span:last-child{font-family:var(--geo);font-variant-numeric:tabular-nums}
+.big-num{font-size:34px;font-weight:700;letter-spacing:-.02em}
+.big-num:not(.muted):not(.ok):not(.ng){background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big-num small{color:var(--sub);-webkit-text-fill-color:var(--sub)}
+.score{font-weight:700;letter-spacing:-.03em}
+.bar{height:8px;border-radius:999px;background:var(--accent-soft)}
+.bar i{border-radius:999px;background:var(--grad);box-shadow:0 0 10px rgba(54,214,240,.6)}
+
+/* ---- ボタン ---- */
+.big{border-radius:14px;background:var(--grad);color:#fff;letter-spacing:.03em;box-shadow:0 10px 22px -12px rgba(91,75,214,.9);transition:transform .08s,box-shadow .2s}
+.big:active:not(:disabled){transform:scale(.985);box-shadow:0 4px 12px -6px rgba(91,75,214,.9)}
+.big.sec{background:var(--accent-soft);color:var(--accent);box-shadow:none}
+.big:disabled{filter:saturate(.4)}
+.big.cnt{white-space:nowrap}
+.big.cnt b,.chip b{background:var(--card);color:var(--accent)}
+.chip b{background:var(--accent-soft)}
+
+/* ---- 分野：層の番号 ---- */
+#home{counter-reset:layer}
+.fbox{counter-increment:layer;border-radius:18px;padding:14px 12px 10px}
+.fname{position:relative;padding-left:46px;min-height:34px}
+.fname::before{content:"L" counter(layer,decimal-leading-zero);position:absolute;left:0;top:0;width:36px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font:700 12px/1 var(--geo);letter-spacing:.04em;color:#fff;background:linear-gradient(140deg,#2a2470,var(--deep));box-shadow:inset 0 0 0 1px rgba(169,157,255,.45),0 0 12px -4px rgba(91,75,214,.8)}
+.fbtn{border-radius:12px;background:var(--accent-soft)}
+.chip{border-radius:10px}
+.trow{border-radius:14px}
+
+/* ---- 問題 ---- */
+.meta{font-family:var(--geo);font-size:12.5px;letter-spacing:.03em}
+.qtext{line-height:1.8}
+.choice{border-radius:14px;transition:border-color .15s,background .15s,box-shadow .15s}
+.choice.ok{box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 18%,transparent)}
+.choice.ng{box-shadow:0 0 0 3px color-mix(in srgb,var(--ng) 16%,transparent)}
+.choice.sel{border-color:var(--violet);background:var(--accent-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--violet) 18%,transparent)}
+.exp{border-radius:14px;border:1px solid transparent}
+.exp.ok{border-color:color-mix(in srgb,var(--ok) 35%,transparent)}.exp.ng{border-color:color-mix(in srgb,var(--ng) 30%,transparent)}
+.exp b.v{font-family:var(--geo);letter-spacing:.06em}
+.mark{border-radius:999px}
+.mark.on{border-color:var(--cyan);background:var(--cyan-soft);color:#0b6f83}
+@media (prefers-color-scheme:dark){.mark.on{color:var(--cyan)}}
+
+/* ---- 模試 ---- */
+.mtime{font-size:20px;font-weight:700;color:var(--accent)}
+.pal button{border-radius:10px}
+.pal button.done{background:var(--grad);color:#fff;border-color:transparent}
+.pal button.cur{outline:2px solid var(--cyan)}
+.trend{border-bottom:1px solid var(--line)}
+.trend i{background:var(--ng);opacity:.6;border-radius:4px 4px 0 0}.trend i.ok{background:var(--grad);opacity:1}
+.line60{border-top:1.5px dashed var(--cyan)}
+.subtabs button{border-radius:12px}
+.subtabs button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.badge.s3{background:var(--ok-soft);color:var(--ok)}
+
+/* ---- 電卓 ---- */
+.fab{background:var(--deep);color:#fff;font-family:var(--geo);letter-spacing:.06em;box-shadow:inset 0 0 0 1px rgba(169,157,255,.5),0 0 0 3px var(--bg),0 0 22px -4px rgba(91,75,214,.9)}
+.sheet-in{border-radius:24px 24px 0 0}
+.cdisp{background:linear-gradient(120deg,#221d5c,var(--deep));color:#fff;border-radius:14px}
+#cres{color:#36d6f0;text-shadow:0 0 12px rgba(54,214,240,.6)}
+.keys button{border-radius:12px;font-family:var(--geo);font-weight:500}
+.keys button.eq{background:var(--grad);border:none;color:#fff}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
