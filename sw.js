@@ -1,8 +1,8 @@
 // オフラインで使うためのサービスワーカー
 // まず保存してある版を表示し、つながっていれば裏で最新版を取りに行く（次に開いたときに新しい版になる）
-const CACHE = "gkentei-v3";
+const CACHE = "gkentei-v4";
 const FILES = [
-  "./css/theme.css", "./img/hero.svg", "./img/mark.svg", "./fonts/space-grotesk-latin-500-normal.woff2", "./fonts/space-grotesk-latin-700-normal.woff2",
+  "./css/theme.css", "./css/wide.css", "./js/keys.js", "./img/hero.svg", "./img/mark.svg", "./fonts/space-grotesk-latin-500-normal.woff2", "./fonts/space-grotesk-latin-700-normal.woff2",
   "./", "./index.html", "./manifest.webmanifest",
   "./css/style.css", "./js/topics.js",
   "./js/data/f1_ai.js", "./js/data/f3_ml.js", "./js/data/f4_dl.js", "./js/data/f5_elem.js", "./js/data/f6_app.js",

@@ -108,4 +108,6 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .keys button{border-radius:12px;font-family:var(--geo);font-weight:500}
 .keys button.eq{background:var(--grad);border:none;color:#fff}
 
+/* 広い画面では、絵を帯の高さに合わせて右に寄せる */
+@media (min-width:720px){.wrap:has(#home:not(.hide))>h1{background-size:auto 100%,auto,auto,auto;background-position:right center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
