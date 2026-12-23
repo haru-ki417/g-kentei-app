@@ -1,6 +1,6 @@
 // オフラインで使うためのサービスワーカー
 // まず保存してある版を表示し、つながっていれば裏で最新版を取りに行く（次に開いたときに新しい版になる）
-const CACHE = "gkentei-v5";
+const CACHE = "gkentei-v6";
 const FILES = [
   "./css/theme.css", "./css/wide.css", "./js/keys.js", "./img/hero.svg", "./img/mark.svg", "./fonts/space-grotesk-latin-500-normal.woff2", "./fonts/space-grotesk-latin-700-normal.woff2",
   "./", "./index.html", "./manifest.webmanifest",
@@ -29,7 +29,8 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      // 同じ github.io に置いたほかのアプリの保存分は消さない
+      .then(keys => Promise.all(keys.filter(k => k.startsWith("gkentei-") && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
