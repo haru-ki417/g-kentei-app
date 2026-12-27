@@ -60,6 +60,8 @@ Q.forEach((q, i) => {
   ok(TOPIC[q.t] !== undefined, `${at}: 項目 ${q.t} がない`);
   ok(ids.includes(q.f), `${at}: 分野 ${q.f} がない`);
   ok(q.c.length === 4 && new Set(q.c).size === 4, `${at}: 選択肢が4つでないか重複している`);
+  // 選択肢は表示のたびに並べ替わるので、解説で「2つ目は…」のように順番で指さない
+  ok(!/つ目の選択肢|[2-4]つ目は|最後の選択肢/.test(q.e), `${at}: 解説が選択肢を順番で指している`);
   ok(Number.isInteger(q.a) && q.a >= 0 && q.a < q.c.length, `${at}: 正解の番号が範囲外`);
   ok(q.q.trim() && q.e.trim(), `${at}: 問題文か解説が空`);
   ok(!seenQ.has(q.q), `${at}: 同じ問題文がある`); seenQ.add(q.q);
